@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input {
+            transition: 0.5s;
+            border-radius: 5px;
+        }
+
+        input:focus-visible {
+            outline: -webkit-focus-ring-color auto 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <input id="matn" type="password" oninput="bajar()">
+    <h1 id="raqam"></h1>
+    <script>
+        function bajar() {
+            let inputOzi = document.getElementById('matn')
+            let uzunlik = inputOzi.value.length // matnda nechta belgi borligini aniqlaydi
+            if (uzunlik < 5) {
+                inputOzi.style.border = "2px solid red"
+                let raqam = matn < 5
+                document.getElementById('raqam').innerHTML = "Kuchsiz"
+            }
+            else if (uzunlik < 10) {
+                inputOzi.style.border = "2px solid yellow"
+                let raqam = matn < 10
+                document.getElementById('raqam').innerHTML = "O'rtacha"
+            }
+            else {
+                inputOzi.style.border = "2px solid lightgreen"
+                let raqam = matn < 11
+                document.getElementById('raqam').innerHTML = "Kuchli"
+            }
+        }
+        //   function bajar() {
+        //     let inputOzi = document.getElementById('matn')
+        //     let uzunlik = inputOzi.value.length // matnda nechta belgi borligini aniqlaydi
+        //     if (uzunlik < 8) {
+        //         inputOzi.style.border = "5px solid red"
+        //     }
+        //     else {
+        //         inputOzi.style.border = "5px solid lightgreen"
+        //     }
+        // }
+    </script>
+</body>
